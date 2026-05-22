@@ -1,502 +1,1408 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>信力成 — 数据中心设计与施工管理</title>
-  <meta name="description" content="四川信力成信息技术有限责任公司，专业数据中心设计与施工管理，为数字世界构建可靠基石。">
-  <meta property="og:title" content="信力成 — 数据中心设计与施工管理">
-  <meta property="og:description" content="专业数据中心设计与施工管理服务">
-  <meta property="og:type" content="website">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="preload" href="https://unpkg.com/three@0.160.0/build/three.min.js" as="script">
-</head>
-<body>
-  <!-- Navigation -->
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="#hero" class="nav-logo">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-          <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="1.5"/>
-          <rect x="8" y="8" width="5" height="5" rx="1.5" fill="currentColor" opacity="0.8"/>
-          <rect x="15" y="8" width="5" height="5" rx="1.5" fill="currentColor" opacity="0.6"/>
-          <rect x="8" y="15" width="5" height="5" rx="1.5" fill="currentColor" opacity="0.4"/>
-          <rect x="15" y="15" width="5" height="5" rx="1.5" fill="currentColor" opacity="0.9"/>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>信力成 — 数据中心设计与施工管理</title>
+    <meta
+      name="description"
+      content="四川信力成信息技术有限责任公司，专业数据中心设计与施工管理，为数字世界构建可靠基石。"
+    />
+    <meta property="og:title" content="信力成 — 数据中心设计与施工管理" />
+    <meta property="og:description" content="专业数据中心设计与施工管理服务" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="preload"
+      href="https://unpkg.com/three@0.160.0/build/three.min.js"
+      as="script"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect
+              x="2"
+              y="2"
+              width="24"
+              height="24"
+              rx="6"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <rect
+              x="8"
+              y="8"
+              width="5"
+              height="5"
+              rx="1.5"
+              fill="currentColor"
+              opacity="0.8"
+            />
+            <rect
+              x="15"
+              y="8"
+              width="5"
+              height="5"
+              rx="1.5"
+              fill="currentColor"
+              opacity="0.6"
+            />
+            <rect
+              x="8"
+              y="15"
+              width="5"
+              height="5"
+              rx="1.5"
+              fill="currentColor"
+              opacity="0.4"
+            />
+            <rect
+              x="15"
+              y="15"
+              width="5"
+              height="5"
+              rx="1.5"
+              fill="currentColor"
+              opacity="0.9"
+            />
+          </svg>
+          <span>信力成</span>
+        </a>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about" data-i18n="nav.about">关于我们</a></li>
+          <li><a href="#services" data-i18n="nav.services">服务</a></li>
+          <li><a href="#cases" data-i18n="nav.cases">案例</a></li>
+          <li><a href="#process" data-i18n="nav.process">流程</a></li>
+          <li><a href="#pricing" data-i18n="nav.pricing">收费</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">联系</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="lang-btn" id="lang-btn" aria-label="Switch language">
+            EN
+          </button>
+          <button class="menu-btn" id="menu-btn" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Particle Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">信力成</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          构建未来的数字基石
+        </p>
+        <p class="hero-desc" data-i18n="hero.desc">
+          数据中心设计 · 施工管理 · 智能运维
+        </p>
+      </div>
+      <div class="scroll-hint" id="scroll-hint">
+        <span data-i18n="hero.scroll">向下探索</span>
+        <svg width="20" height="20" viewBox="0 0 20 20">
+          <path
+            d="M10 4v10m0 0l-4-4m4 4l4-4"
+            stroke="currentColor"
+            stroke-width="1.5"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
         </svg>
-        <span>信力成</span>
-      </a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#about" data-i18n="nav.about">关于我们</a></li>
-        <li><a href="#services" data-i18n="nav.services">服务</a></li>
-        <li><a href="#cases" data-i18n="nav.cases">案例</a></li>
-        <li><a href="#process" data-i18n="nav.process">流程</a></li>
-        <li><a href="#pricing" data-i18n="nav.pricing">收费</a></li>
-        <li><a href="#contact" data-i18n="nav.contact">联系</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button class="lang-btn" id="lang-btn" aria-label="Switch language">EN</button>
-        <button class="menu-btn" id="menu-btn" aria-label="Menu">
-          <span></span><span></span><span></span>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-label" data-i18n="about.label">关于我们</div>
+        <div class="about-grid">
+          <div class="about-title-col">
+            <h2 class="section-title" data-i18n="about.title">
+              以工程精度<br />构建数字世界
+            </h2>
+          </div>
+          <div class="about-text-col">
+            <p class="section-text" data-i18n="about.text">
+              NovaCore
+              是一家专注于数据中心基础设施设计与施工管理的专业公司。我们的团队由资深电气工程师、暖通专家和项目管理专业人士组成，致力于为客户提供从概念设计到交付运维的全生命周期服务。
+            </p>
+            <div class="stats-row">
+              <div class="stat-item">
+                <span class="stat-num" data-target="120">0</span>
+                <span class="stat-unit">+</span>
+                <span class="stat-label" data-i18n="about.stat1">完工项目</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num" data-target="500">0</span>
+                <span class="stat-unit">MW</span>
+                <span class="stat-label" data-i18n="about.stat2"
+                  >总装机容量</span
+                >
+              </div>
+              <div class="stat-item">
+                <span class="stat-num" data-target="15">0</span>
+                <span class="stat-unit" data-i18n="about.stat3unit">年</span>
+                <span class="stat-label" data-i18n="about.stat3">行业经验</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num" data-target="98">0</span>
+                <span class="stat-unit">%</span>
+                <span class="stat-label" data-i18n="about.stat4"
+                  >客户满意度</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-label" data-i18n="services.label">服务项目</div>
+        <h2 class="section-title center" data-i18n="services.title">
+          端到端数据中心解决方案
+        </h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-visual">
+              <svg
+                width="200"
+                height="140"
+                viewBox="0 0 200 140"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <!-- Floor -->
+                <polygon
+                  points="100,120 160,100 100,80 40,100"
+                  stroke="currentColor"
+                  stroke-width="0.8"
+                  opacity="0.2"
+                />
+                <polygon
+                  points="100,120 160,100 160,60 100,80"
+                  stroke="currentColor"
+                  stroke-width="0.8"
+                  opacity="0.15"
+                />
+                <!-- Building body -->
+                <rect
+                  x="70"
+                  y="55"
+                  width="60"
+                  height="45"
+                  rx="2"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                  fill="currentColor"
+                  opacity="0.06"
+                />
+                <!-- Roof accent -->
+                <rect
+                  x="65"
+                  y="50"
+                  width="70"
+                  height="8"
+                  rx="1.5"
+                  fill="currentColor"
+                  opacity="0.12"
+                />
+                <!-- Server rows -->
+                <rect
+                  x="78"
+                  y="62"
+                  width="8"
+                  height="20"
+                  rx="1"
+                  fill="#00d4aa"
+                  opacity="0.3"
+                />
+                <rect
+                  x="90"
+                  y="62"
+                  width="8"
+                  height="20"
+                  rx="1"
+                  fill="#00d4aa"
+                  opacity="0.2"
+                />
+                <rect
+                  x="102"
+                  y="62"
+                  width="8"
+                  height="20"
+                  rx="1"
+                  fill="#00d4aa"
+                  opacity="0.25"
+                />
+                <rect
+                  x="114"
+                  y="62"
+                  width="8"
+                  height="20"
+                  rx="1"
+                  fill="#00d4aa"
+                  opacity="0.15"
+                />
+                <!-- Cool air flow arrows -->
+                <path
+                  d="M76 96v-8M80 92l-4 4 4 4"
+                  stroke="#00d4aa"
+                  stroke-width="1"
+                  opacity="0.5"
+                />
+                <path
+                  d="M124 96v-8M128 92l-4 4 4 4"
+                  stroke="#00d4aa"
+                  stroke-width="1"
+                  opacity="0.5"
+                />
+                <!-- Hot air up -->
+                <path
+                  d="M92 54l2-6M100 52v-4M108 54l-2-6"
+                  stroke="#c75b39"
+                  stroke-width="0.8"
+                  opacity="0.4"
+                />
+                <!-- Floating data nodes -->
+                <circle cx="55" cy="30" r="2.5" fill="#00d4aa" opacity="0.6" />
+                <circle cx="145" cy="25" r="2" fill="#00d4aa" opacity="0.4" />
+                <circle cx="60" cy="45" r="1.5" fill="#00d4aa" opacity="0.3" />
+                <circle
+                  cx="140"
+                  cy="40"
+                  r="1.8"
+                  fill="#00d4aa"
+                  opacity="0.35"
+                />
+                <!-- Connection lines -->
+                <line
+                  x1="55"
+                  y1="30"
+                  x2="70"
+                  y2="55"
+                  stroke="#00d4aa"
+                  stroke-width="0.5"
+                  opacity="0.15"
+                />
+                <line
+                  x1="145"
+                  y1="25"
+                  x2="130"
+                  y2="50"
+                  stroke="#00d4aa"
+                  stroke-width="0.5"
+                  opacity="0.15"
+                />
+              </svg>
+            </div>
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 32 32">
+                <rect
+                  x="4"
+                  y="6"
+                  width="24"
+                  height="20"
+                  rx="3"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <path
+                  d="M12 16h8M16 12v8"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3 data-i18n="services.s1title">数据中心设计</h3>
+            <p data-i18n="services.s1desc">
+              从选址评估到概念设计、详细设计，提供Tier
+              I-IV全等级数据中心规划设计方案，确保PUE最优。
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-visual">
+              <svg
+                width="200"
+                height="140"
+                viewBox="0 0 200 140"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <!-- Building frame -->
+                <rect
+                  x="40"
+                  y="30"
+                  width="120"
+                  height="100"
+                  rx="3"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  opacity="0.2"
+                />
+                <!-- Structural beams -->
+                <line
+                  x1="40"
+                  y1="55"
+                  x2="160"
+                  y2="55"
+                  stroke="currentColor"
+                  stroke-width="0.6"
+                  opacity="0.15"
+                />
+                <line
+                  x1="40"
+                  y1="80"
+                  x2="160"
+                  y2="80"
+                  stroke="currentColor"
+                  stroke-width="0.6"
+                  opacity="0.15"
+                />
+                <line
+                  x1="40"
+                  y1="105"
+                  x2="160"
+                  y2="105"
+                  stroke="currentColor"
+                  stroke-width="0.6"
+                  opacity="0.15"
+                />
+                <line
+                  x1="80"
+                  y1="30"
+                  x2="80"
+                  y2="130"
+                  stroke="currentColor"
+                  stroke-width="0.6"
+                  opacity="0.15"
+                />
+                <line
+                  x1="120"
+                  y1="30"
+                  x2="120"
+                  y2="130"
+                  stroke="currentColor"
+                  stroke-width="0.6"
+                  opacity="0.15"
+                />
+                <!-- Construction crane -->
+                <line
+                  x1="155"
+                  y1="25"
+                  x2="155"
+                  y2="120"
+                  stroke="#c75b39"
+                  stroke-width="1.5"
+                  opacity="0.5"
+                />
+                <line
+                  x1="140"
+                  y1="25"
+                  x2="170"
+                  y2="25"
+                  stroke="#c75b39"
+                  stroke-width="1.2"
+                  opacity="0.5"
+                />
+                <line
+                  x1="145"
+                  y1="25"
+                  x2="145"
+                  y2="50"
+                  stroke="#c75b39"
+                  stroke-width="0.5"
+                  opacity="0.3"
+                />
+                <!-- Active construction zone -->
+                <rect
+                  x="50"
+                  y="110"
+                  width="30"
+                  height="20"
+                  rx="2"
+                  fill="#00d4aa"
+                  opacity="0.15"
+                  stroke="#00d4aa"
+                  stroke-width="0.8"
+                />
+                <rect
+                  x="90"
+                  y="90"
+                  width="30"
+                  height="40"
+                  rx="2"
+                  fill="#00d4aa"
+                  opacity="0.1"
+                  stroke="#00d4aa"
+                  stroke-width="0.8"
+                />
+                <!-- People/activity indicators -->
+                <circle
+                  cx="65"
+                  cy="105"
+                  r="2"
+                  fill="currentColor"
+                  opacity="0.4"
+                />
+                <circle
+                  cx="105"
+                  cy="85"
+                  r="2"
+                  fill="currentColor"
+                  opacity="0.4"
+                />
+                <circle
+                  cx="105"
+                  cy="95"
+                  r="2"
+                  fill="currentColor"
+                  opacity="0.3"
+                />
+                <!-- Progress bars -->
+                <rect
+                  x="54"
+                  y="114"
+                  width="22"
+                  height="3"
+                  rx="1.5"
+                  fill="#00d4aa"
+                  opacity="0.5"
+                />
+                <rect
+                  x="94"
+                  y="94"
+                  width="22"
+                  height="3"
+                  rx="1.5"
+                  fill="#00d4aa"
+                  opacity="0.4"
+                />
+              </svg>
+            </div>
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 32 32">
+                <path
+                  d="M6 24l6-16h2l6 16"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M8 18h14"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3 data-i18n="services.s2title">施工管理</h3>
+            <p data-i18n="services.s2desc">
+              全流程施工项目管理，涵盖电气、暖通、消防、弱电等多专业协调，确保按时按质交付。
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-visual">
+              <svg
+                width="200"
+                height="140"
+                viewBox="0 0 200 140"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <!-- Dashboard frame -->
+                <rect
+                  x="35"
+                  y="15"
+                  width="130"
+                  height="110"
+                  rx="6"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  opacity="0.2"
+                />
+                <!-- Top bar -->
+                <rect
+                  x="45"
+                  y="22"
+                  width="110"
+                  height="14"
+                  rx="3"
+                  fill="currentColor"
+                  opacity="0.06"
+                />
+                <circle cx="52" cy="29" r="3" fill="#00d4aa" opacity="0.5" />
+                <rect
+                  x="60"
+                  y="26"
+                  width="30"
+                  height="6"
+                  rx="3"
+                  fill="currentColor"
+                  opacity="0.1"
+                />
+                <!-- Chart area -->
+                <rect
+                  x="45"
+                  y="42"
+                  width="50"
+                  height="35"
+                  rx="3"
+                  fill="currentColor"
+                  opacity="0.05"
+                  stroke="currentColor"
+                  stroke-width="0.5"
+                  opacity="0.15"
+                />
+                <!-- Line chart -->
+                <polyline
+                  points="48,68 58,58 68,62 78,52 88,55 92,50"
+                  stroke="#00d4aa"
+                  stroke-width="1.5"
+                  fill="none"
+                  opacity="0.7"
+                />
+                <circle cx="92" cy="50" r="2.5" fill="#00d4aa" opacity="0.8" />
+                <!-- Gauges -->
+                <rect
+                  x="105"
+                  y="42"
+                  width="50"
+                  height="35"
+                  rx="3"
+                  fill="currentColor"
+                  opacity="0.05"
+                  stroke="currentColor"
+                  stroke-width="0.5"
+                  opacity="0.15"
+                />
+                <circle
+                  cx="130"
+                  cy="59"
+                  r="12"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  opacity="0.2"
+                />
+                <path
+                  d="M130 59l-6-10"
+                  stroke="#00d4aa"
+                  stroke-width="1.5"
+                  opacity="0.7"
+                  stroke-linecap="round"
+                />
+                <circle cx="130" cy="59" r="2" fill="#00d4aa" opacity="0.6" />
+                <text
+                  x="120"
+                  y="55"
+                  font-size="8"
+                  fill="currentColor"
+                  opacity="0.3"
+                >
+                  72%
+                </text>
+                <!-- Bottom metrics -->
+                <rect
+                  x="45"
+                  y="85"
+                  width="50"
+                  height="18"
+                  rx="3"
+                  fill="currentColor"
+                  opacity="0.05"
+                  stroke="currentColor"
+                  stroke-width="0.5"
+                  opacity="0.15"
+                />
+                <text x="52" y="97" font-size="7" fill="#00d4aa" opacity="0.5">
+                  PUE 1.25
+                </text>
+                <rect
+                  x="105"
+                  y="85"
+                  width="50"
+                  height="18"
+                  rx="3"
+                  fill="currentColor"
+                  opacity="0.05"
+                  stroke="currentColor"
+                  stroke-width="0.5"
+                  opacity="0.15"
+                />
+                <text x="112" y="97" font-size="7" fill="#00d4aa" opacity="0.5">
+                  99.99% Uptime
+                </text>
+                <!-- Floating notification dots -->
+                <circle cx="40" cy="12" r="1.5" fill="#c75b39" opacity="0.6" />
+                <circle cx="170" cy="18" r="2" fill="#00d4aa" opacity="0.5" />
+              </svg>
+            </div>
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 32 32">
+                <circle
+                  cx="16"
+                  cy="16"
+                  r="12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <circle
+                  cx="16"
+                  cy="16"
+                  r="5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <path
+                  d="M16 4v3m0 18v3M4 16h3m18 0h3"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3 data-i18n="services.s3title">智能运维</h3>
+            <p data-i18n="services.s3desc">
+              基于AI的智能化运维管理平台，实时监控、预测性维护，降低运营成本，提升可靠性。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cases Section -->
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section-label" data-i18n="cases.label">精选案例</div>
+        <h2 class="section-title center" data-i18n="cases.title">
+          值得信赖的交付记录
+        </h2>
+        <div class="cases-grid" id="cases-grid">
+          <!-- JS rendered -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Modal -->
+    <div class="case-modal" id="case-modal">
+      <div class="case-modal-backdrop"></div>
+      <div class="case-modal-content">
+        <button class="case-modal-close" id="modal-close" aria-label="Close">
+          <svg width="24" height="24" viewBox="0 0 24 24">
+            <path
+              d="M18 6L6 18M6 6l12 12"
+              stroke="currentColor"
+              stroke-width="2"
+              fill="none"
+              stroke-linecap="round"
+            />
+          </svg>
         </button>
+        <div class="case-modal-gallery" id="modal-gallery">
+          <div class="gallery-main" id="gallery-main">
+            <div class="gallery-placeholder" id="gallery-placeholder"></div>
+          </div>
+          <div class="gallery-nav">
+            <button
+              class="gallery-arrow gallery-prev"
+              id="gallery-prev"
+              aria-label="Previous"
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20">
+                <path
+                  d="M13 4L7 10l6 6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <div class="gallery-counter" id="gallery-counter">1 / 1</div>
+            <button
+              class="gallery-arrow gallery-next"
+              id="gallery-next"
+              aria-label="Next"
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20">
+                <path
+                  d="M7 4l6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="gallery-dots" id="gallery-dots"></div>
+        </div>
+        <div class="case-modal-info" id="modal-info">
+          <div class="modal-tags" id="modal-tags"></div>
+          <h2 class="modal-title" id="modal-title"></h2>
+          <div class="modal-body" id="modal-body"></div>
+        </div>
       </div>
     </div>
-  </nav>
 
-  <!-- Particle Background -->
-  <canvas id="particles-canvas"></canvas>
-
-  <!-- Hero Section -->
-  <section class="hero" id="hero">
-    <div class="hero-content">
-      <h1 class="hero-title">信力成</h1>
-      <p class="hero-subtitle" data-i18n="hero.subtitle">构建未来的数字基石</p>
-      <p class="hero-desc" data-i18n="hero.desc">数据中心设计 · 施工管理 · 智能运维</p>
-    </div>
-    <div class="scroll-hint" id="scroll-hint">
-      <span data-i18n="hero.scroll">向下探索</span>
-      <svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 4v10m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="section-label" data-i18n="about.label">关于我们</div>
-      <div class="about-grid">
-        <div class="about-title-col">
-          <h2 class="section-title" data-i18n="about.title">以工程精度<br>构建数字世界</h2>
-        </div>
-        <div class="about-text-col">
-          <p class="section-text" data-i18n="about.text">NovaCore 是一家专注于数据中心基础设施设计与施工管理的专业公司。我们的团队由资深电气工程师、暖通专家和项目管理专业人士组成，致力于为客户提供从概念设计到交付运维的全生命周期服务。</p>
-          <div class="stats-row">
-            <div class="stat-item">
-              <span class="stat-num" data-target="120">0</span>
-              <span class="stat-unit">+</span>
-              <span class="stat-label" data-i18n="about.stat1">完工项目</span>
+    <!-- Process Section -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-label" data-i18n="process.label">服务流程</div>
+        <h2 class="section-title center" data-i18n="process.title">
+          严谨高效的合作流程
+        </h2>
+        <div class="process-timeline">
+          <div class="process-step">
+            <div class="step-num">01</div>
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28">
+                <circle
+                  cx="14"
+                  cy="14"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <path
+                  d="M10 14h3l1.5-4 3 8 1.5-4h3"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
             </div>
-            <div class="stat-item">
-              <span class="stat-num" data-target="500">0</span>
-              <span class="stat-unit">MW</span>
-              <span class="stat-label" data-i18n="about.stat2">总装机容量</span>
+            <h3 data-i18n="process.s1title">需求调研</h3>
+            <p data-i18n="process.s1desc">深入了解业务需求与技术指标</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">02</div>
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28">
+                <rect
+                  x="4"
+                  y="4"
+                  width="20"
+                  height="20"
+                  rx="3"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <path
+                  d="M8 12l4 4 8-8"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
             </div>
-            <div class="stat-item">
-              <span class="stat-num" data-target="15">0</span>
-              <span class="stat-unit" data-i18n="about.stat3unit">年</span>
-              <span class="stat-label" data-i18n="about.stat3">行业经验</span>
+            <h3 data-i18n="process.s2title">方案设计</h3>
+            <p data-i18n="process.s2desc">输出概念方案与详细设计图纸</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">03</div>
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28">
+                <path
+                  d="M6 8h16M6 14h16M6 20h12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="22"
+                  cy="20"
+                  r="3"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="currentColor"
+                  opacity="0.15"
+                />
+              </svg>
             </div>
-            <div class="stat-item">
-              <span class="stat-num" data-target="98">0</span>
-              <span class="stat-unit">%</span>
-              <span class="stat-label" data-i18n="about.stat4">客户满意度</span>
+            <h3 data-i18n="process.s3title">施工实施</h3>
+            <p data-i18n="process.s3desc">精细化施工管理与质量把控</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">04</div>
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28">
+                <path
+                  d="M4 22l8-16 8 16"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="16"
+                  cy="15"
+                  r="2"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+              </svg>
+            </div>
+            <h3 data-i18n="process.s4title">测试验收</h3>
+            <p data-i18n="process.s4desc">全面测试与交付验收</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">05</div>
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28">
+                <circle
+                  cx="14"
+                  cy="14"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <path
+                  d="M14 8v6l4 4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3 data-i18n="process.s5title">运维支持</h3>
+            <p data-i18n="process.s5desc">持续运维与优化升级服务</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-label" data-i18n="pricing.label">收费标准</div>
+        <h2 class="section-title center" data-i18n="pricing.title">
+          规范透明的设计服务收费体系
+        </h2>
+
+        <div class="pricing-block">
+          <h3 data-i18n="pricing.processTitle">一、设计服务流程</h3>
+          <p class="pricing-block-intro" data-i18n="pricing.processIntro">
+            本流程适用于公司所有机房机电、弱电、消防、智能化等专项设计服务。
+          </p>
+          <ol class="pricing-process">
+            <li>
+              <h4 data-i18n="pricing.step1title">1. 客户咨询</h4>
+              <p data-i18n="pricing.step1desc"></p>
+            </li>
+            <li>
+              <h4 data-i18n="pricing.step2title">2. 需求评估</h4>
+              <p data-i18n="pricing.step2desc"></p>
+            </li>
+            <li>
+              <h4 data-i18n="pricing.step3title">3. 方案制定与报价</h4>
+              <p data-i18n="pricing.step3desc"></p>
+            </li>
+            <li>
+              <h4 data-i18n="pricing.step4title">4. 合同签订</h4>
+              <p data-i18n="pricing.step4desc"></p>
+            </li>
+            <li>
+              <h4 data-i18n="pricing.step5title">5. 预付款支付</h4>
+              <p data-i18n="pricing.step5desc"></p>
+            </li>
+            <li>
+              <h4 data-i18n="pricing.step6title">6. 设计工作开展</h4>
+              <p data-i18n="pricing.step6desc"></p>
+            </li>
+            <li>
+              <h4 data-i18n="pricing.step7title">7. 阶段性反馈与调整</h4>
+              <p data-i18n="pricing.step7desc"></p>
+            </li>
+            <li>
+              <h4 data-i18n="pricing.step8title">8. 设计成果初审</h4>
+              <p data-i18n="pricing.step8desc"></p>
+            </li>
+            <li>
+              <h4 data-i18n="pricing.step9title">9. 尾款支付</h4>
+              <p data-i18n="pricing.step9desc"></p>
+            </li>
+            <li>
+              <h4 data-i18n="pricing.step10title">10. 项目最终交付</h4>
+              <p data-i18n="pricing.step10desc"></p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="pricing-block">
+          <h3 data-i18n="pricing.externalTitle">
+            二、（一）对外纯设计收费标准
+          </h3>
+          <p class="pricing-block-intro" data-i18n="pricing.externalIntro">
+            适用于外部客户纯设计委托项目，无施工捆绑、仅提供设计技术服务。
+          </p>
+          <div class="pricing-fees">
+            <div class="pricing-fee-item">
+              <span data-i18n="pricing.ext1">项目预算100万以内：3%～6%</span>
+            </div>
+            <div class="pricing-fee-item">
+              <span data-i18n="pricing.ext2"
+                >项目预算100万～500万：2.5%～4.5%</span
+              >
+            </div>
+            <div class="pricing-fee-item">
+              <span data-i18n="pricing.ext3"
+                >项目预算500万～1000万：2%～3.5%</span
+              >
+            </div>
+            <div class="pricing-fee-item">
+              <span data-i18n="pricing.ext4">项目预算1000万以上：1%～2.5%</span>
             </div>
           </div>
+          <p class="pricing-note" data-i18n="pricing.extNote">
+            以上为纯设计技术服务费，不含资质盖章、图纸报审等费用。
+          </p>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Services Section -->
-  <section class="section" id="services">
-    <div class="container">
-      <div class="section-label" data-i18n="services.label">服务项目</div>
-      <h2 class="section-title center" data-i18n="services.title">端到端数据中心解决方案</h2>
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-visual">
-            <svg width="200" height="140" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Floor -->
-              <polygon points="100,120 160,100 100,80 40,100" stroke="currentColor" stroke-width="0.8" opacity="0.2"/>
-              <polygon points="100,120 160,100 160,60 100,80" stroke="currentColor" stroke-width="0.8" opacity="0.15"/>
-              <!-- Building body -->
-              <rect x="70" y="55" width="60" height="45" rx="2" stroke="currentColor" stroke-width="1.2" fill="currentColor" opacity="0.06"/>
-              <!-- Roof accent -->
-              <rect x="65" y="50" width="70" height="8" rx="1.5" fill="currentColor" opacity="0.12"/>
-              <!-- Server rows -->
-              <rect x="78" y="62" width="8" height="20" rx="1" fill="#00d4aa" opacity="0.3"/>
-              <rect x="90" y="62" width="8" height="20" rx="1" fill="#00d4aa" opacity="0.2"/>
-              <rect x="102" y="62" width="8" height="20" rx="1" fill="#00d4aa" opacity="0.25"/>
-              <rect x="114" y="62" width="8" height="20" rx="1" fill="#00d4aa" opacity="0.15"/>
-              <!-- Cool air flow arrows -->
-              <path d="M76 96v-8M80 92l-4 4 4 4" stroke="#00d4aa" stroke-width="1" opacity="0.5"/>
-              <path d="M124 96v-8M128 92l-4 4 4 4" stroke="#00d4aa" stroke-width="1" opacity="0.5"/>
-              <!-- Hot air up -->
-              <path d="M92 54l2-6M100 52v-4M108 54l-2-6" stroke="#c75b39" stroke-width="0.8" opacity="0.4"/>
-              <!-- Floating data nodes -->
-              <circle cx="55" cy="30" r="2.5" fill="#00d4aa" opacity="0.6"/>
-              <circle cx="145" cy="25" r="2" fill="#00d4aa" opacity="0.4"/>
-              <circle cx="60" cy="45" r="1.5" fill="#00d4aa" opacity="0.3"/>
-              <circle cx="140" cy="40" r="1.8" fill="#00d4aa" opacity="0.35"/>
-              <!-- Connection lines -->
-              <line x1="55" y1="30" x2="70" y2="55" stroke="#00d4aa" stroke-width="0.5" opacity="0.15"/>
-              <line x1="145" y1="25" x2="130" y2="50" stroke="#00d4aa" stroke-width="0.5" opacity="0.15"/>
-            </svg>
-          </div>
-          <div class="service-icon">
-            <svg width="28" height="28" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 16h8M16 12v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3 data-i18n="services.s1title">数据中心设计</h3>
-          <p data-i18n="services.s1desc">从选址评估到概念设计、详细设计，提供Tier I-IV全等级数据中心规划设计方案，确保PUE最优。</p>
-        </div>
-        <div class="service-card">
-          <div class="service-visual">
-            <svg width="200" height="140" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Building frame -->
-              <rect x="40" y="30" width="120" height="100" rx="3" stroke="currentColor" stroke-width="1" opacity="0.2"/>
-              <!-- Structural beams -->
-              <line x1="40" y1="55" x2="160" y2="55" stroke="currentColor" stroke-width="0.6" opacity="0.15"/>
-              <line x1="40" y1="80" x2="160" y2="80" stroke="currentColor" stroke-width="0.6" opacity="0.15"/>
-              <line x1="40" y1="105" x2="160" y2="105" stroke="currentColor" stroke-width="0.6" opacity="0.15"/>
-              <line x1="80" y1="30" x2="80" y2="130" stroke="currentColor" stroke-width="0.6" opacity="0.15"/>
-              <line x1="120" y1="30" x2="120" y2="130" stroke="currentColor" stroke-width="0.6" opacity="0.15"/>
-              <!-- Construction crane -->
-              <line x1="155" y1="25" x2="155" y2="120" stroke="#c75b39" stroke-width="1.5" opacity="0.5"/>
-              <line x1="140" y1="25" x2="170" y2="25" stroke="#c75b39" stroke-width="1.2" opacity="0.5"/>
-              <line x1="145" y1="25" x2="145" y2="50" stroke="#c75b39" stroke-width="0.5" opacity="0.3"/>
-              <!-- Active construction zone -->
-              <rect x="50" y="110" width="30" height="20" rx="2" fill="#00d4aa" opacity="0.15" stroke="#00d4aa" stroke-width="0.8"/>
-              <rect x="90" y="90" width="30" height="40" rx="2" fill="#00d4aa" opacity="0.1" stroke="#00d4aa" stroke-width="0.8"/>
-              <!-- People/activity indicators -->
-              <circle cx="65" cy="105" r="2" fill="currentColor" opacity="0.4"/>
-              <circle cx="105" cy="85" r="2" fill="currentColor" opacity="0.4"/>
-              <circle cx="105" cy="95" r="2" fill="currentColor" opacity="0.3"/>
-              <!-- Progress bars -->
-              <rect x="54" y="114" width="22" height="3" rx="1.5" fill="#00d4aa" opacity="0.5"/>
-              <rect x="94" y="94" width="22" height="3" rx="1.5" fill="#00d4aa" opacity="0.4"/>
-            </svg>
-          </div>
-          <div class="service-icon">
-            <svg width="28" height="28" viewBox="0 0 32 32"><path d="M6 24l6-16h2l6 16" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3 data-i18n="services.s2title">施工管理</h3>
-          <p data-i18n="services.s2desc">全流程施工项目管理，涵盖电气、暖通、消防、弱电等多专业协调，确保按时按质交付。</p>
-        </div>
-        <div class="service-card">
-          <div class="service-visual">
-            <svg width="200" height="140" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Dashboard frame -->
-              <rect x="35" y="15" width="130" height="110" rx="6" stroke="currentColor" stroke-width="1" opacity="0.2"/>
-              <!-- Top bar -->
-              <rect x="45" y="22" width="110" height="14" rx="3" fill="currentColor" opacity="0.06"/>
-              <circle cx="52" cy="29" r="3" fill="#00d4aa" opacity="0.5"/>
-              <rect x="60" y="26" width="30" height="6" rx="3" fill="currentColor" opacity="0.1"/>
-              <!-- Chart area -->
-              <rect x="45" y="42" width="50" height="35" rx="3" fill="currentColor" opacity="0.05" stroke="currentColor" stroke-width="0.5" opacity="0.15"/>
-              <!-- Line chart -->
-              <polyline points="48,68 58,58 68,62 78,52 88,55 92,50" stroke="#00d4aa" stroke-width="1.5" fill="none" opacity="0.7"/>
-              <circle cx="92" cy="50" r="2.5" fill="#00d4aa" opacity="0.8"/>
-              <!-- Gauges -->
-              <rect x="105" y="42" width="50" height="35" rx="3" fill="currentColor" opacity="0.05" stroke="currentColor" stroke-width="0.5" opacity="0.15"/>
-              <circle cx="130" cy="59" r="12" stroke="currentColor" stroke-width="1" opacity="0.2"/>
-              <path d="M130 59l-6-10" stroke="#00d4aa" stroke-width="1.5" opacity="0.7" stroke-linecap="round"/>
-              <circle cx="130" cy="59" r="2" fill="#00d4aa" opacity="0.6"/>
-              <text x="120" y="55" font-size="8" fill="currentColor" opacity="0.3">72%</text>
-              <!-- Bottom metrics -->
-              <rect x="45" y="85" width="50" height="18" rx="3" fill="currentColor" opacity="0.05" stroke="currentColor" stroke-width="0.5" opacity="0.15"/>
-              <text x="52" y="97" font-size="7" fill="#00d4aa" opacity="0.5">PUE 1.25</text>
-              <rect x="105" y="85" width="50" height="18" rx="3" fill="currentColor" opacity="0.05" stroke="currentColor" stroke-width="0.5" opacity="0.15"/>
-              <text x="112" y="97" font-size="7" fill="#00d4aa" opacity="0.5">99.99% Uptime</text>
-              <!-- Floating notification dots -->
-              <circle cx="40" cy="12" r="1.5" fill="#c75b39" opacity="0.6"/>
-              <circle cx="170" cy="18" r="2" fill="#00d4aa" opacity="0.5"/>
-            </svg>
-          </div>
-          <div class="service-icon">
-            <svg width="28" height="28" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="16" cy="16" r="5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M16 4v3m0 18v3M4 16h3m18 0h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3 data-i18n="services.s3title">智能运维</h3>
-          <p data-i18n="services.s3desc">基于AI的智能化运维管理平台，实时监控、预测性维护，降低运营成本，提升可靠性。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cases Section -->
-  <section class="section" id="cases">
-    <div class="container">
-      <div class="section-label" data-i18n="cases.label">精选案例</div>
-      <h2 class="section-title center" data-i18n="cases.title">值得信赖的交付记录</h2>
-      <div class="cases-grid">
-        <div class="case-card">
-          <div class="case-image">
-            <img src="https://picsum.photos/seed/datacenter1/800/600" alt="数据中心案例" class="case-img" loading="lazy">
-            <div class="case-overlay"></div>
-          </div>
-          <div class="case-info">
-            <div class="case-tags"><span>Tier III</span><span>20MW</span></div>
-            <h3 data-i18n="cases.c1title">长三角超大规模数据中心</h3>
-            <p data-i18n="cases.c1desc">总建筑面积 45,000㎡，机柜总数 3,200 架，PUE ≤ 1.3</p>
-          </div>
-        </div>
-        <div class="case-card">
-          <div class="case-image">
-            <img src="https://picsum.photos/seed/serverroom2/800/600" alt="数据中心案例" class="case-img" loading="lazy">
-            <div class="case-overlay"></div>
-          </div>
-          <div class="case-info">
-            <div class="case-tags"><span>Tier IV</span><span>15MW</span></div>
-            <h3 data-i18n="cases.c2title">金融行业T4级灾备中心</h3>
-            <p data-i18n="cases.c2desc">满足金融监管最高等级要求，双活架构，可用性 99.995%</p>
-          </div>
-        </div>
-        <div class="case-card">
-          <div class="case-image">
-            <img src="https://picsum.photos/seed/techbuild3/800/600" alt="数据中心案例" class="case-img" loading="lazy">
-            <div class="case-overlay"></div>
-          </div>
-          <div class="case-info">
-            <div class="case-tags"><span>Edge</span><span>2MW × 6</span></div>
-            <h3 data-i18n="cases.c3title">边缘计算节点集群部署</h3>
-            <p data-i18n="cases.c3desc">6城市分布式边缘节点，标准化预制模块，30天快速交付</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Process Section -->
-  <section class="section" id="process">
-    <div class="container">
-      <div class="section-label" data-i18n="process.label">服务流程</div>
-      <h2 class="section-title center" data-i18n="process.title">严谨高效的合作流程</h2>
-      <div class="process-timeline">
-        <div class="process-step">
-          <div class="step-num">01</div>
-          <div class="step-icon">
-            <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 14h3l1.5-4 3 8 1.5-4h3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3 data-i18n="process.s1title">需求调研</h3>
-          <p data-i18n="process.s1desc">深入了解业务需求与技术指标</p>
-        </div>
-        <div class="process-step">
-          <div class="step-num">02</div>
-          <div class="step-icon">
-            <svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="20" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 12l4 4 8-8" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3 data-i18n="process.s2title">方案设计</h3>
-          <p data-i18n="process.s2desc">输出概念方案与详细设计图纸</p>
-        </div>
-        <div class="process-step">
-          <div class="step-num">03</div>
-          <div class="step-icon">
-            <svg width="28" height="28" viewBox="0 0 28 28"><path d="M6 8h16M6 14h16M6 20h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="22" cy="20" r="3" stroke="currentColor" stroke-width="1.5" fill="currentColor" opacity="0.15"/></svg>
-          </div>
-          <h3 data-i18n="process.s3title">施工实施</h3>
-          <p data-i18n="process.s3desc">精细化施工管理与质量把控</p>
-        </div>
-        <div class="process-step">
-          <div class="step-num">04</div>
-          <div class="step-icon">
-            <svg width="28" height="28" viewBox="0 0 28 28"><path d="M4 22l8-16 8 16" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="15" r="2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-          </div>
-          <h3 data-i18n="process.s4title">测试验收</h3>
-          <p data-i18n="process.s4desc">全面测试与交付验收</p>
-        </div>
-        <div class="process-step">
-          <div class="step-num">05</div>
-          <div class="step-icon">
-            <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M14 8v6l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3 data-i18n="process.s5title">运维支持</h3>
-          <p data-i18n="process.s5desc">持续运维与优化升级服务</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing Section -->
-  <section class="section" id="pricing">
-    <div class="container">
-      <div class="section-label" data-i18n="pricing.label">收费标准</div>
-      <h2 class="section-title center" data-i18n="pricing.title">透明灵活的定价方案</h2>
-      <div class="pricing-grid">
-        <div class="pricing-card">
-          <h3 data-i18n="pricing.t1name">基础咨询</h3>
-          <div class="pricing-price"><span class="currency">¥</span><span class="amount">50,000</span><span class="period" data-i18n="pricing.t1period">起</span></div>
-          <ul class="pricing-features">
-            <li data-i18n="pricing.t1f1">现场勘察与需求分析</li>
-            <li data-i18n="pricing.t1f2">初步技术方案建议</li>
-            <li data-i18n="pricing.t1f3">预算估算报告</li>
-            <li data-i18n="pricing.t1f4">30天技术支持</li>
+        <div class="pricing-block">
+          <h3 data-i18n="pricing.internalTitle">
+            二、（二）对内项目合作收费标准
+          </h3>
+          <p class="pricing-block-intro" data-i18n="pricing.internalIntro">
+            适用于公司内部合作项目、长期战略合作单位配套设计。
+          </p>
+          <ul class="pricing-list">
+            <li data-i18n="pricing.int1">
+              现场勘测+现场对接交流：800元/天（省内）
+            </li>
+            <li data-i18n="pricing.int2">前期PPT方案（汇报方案）：1500元/套</li>
+            <li data-i18n="pricing.int3">
+              清单预算服务：简易估算清单300元/份；全套详细预算清单2000元/份
+            </li>
+            <li data-i18n="pricing.int4">
+              效果图制作：已有设计图纸600元/张；无图纸900元/张
+            </li>
+            <li data-i18n="pricing.int5">CAD施工图纸绘制：200元/张</li>
+            <li data-i18n="pricing.int6">全套文字方案：3500元/套</li>
+            <li data-i18n="pricing.int7">
+              现场技术交底+驻场技术支持：1500元/天/次
+            </li>
           </ul>
-          <a href="#contact" class="btn btn-outline" data-i18n="pricing.cta">了解更多</a>
         </div>
-        <div class="pricing-card featured">
-          <div class="pricing-badge" data-i18n="pricing.recommend">推荐方案</div>
-          <h3 data-i18n="pricing.t2name">全流程设计</h3>
-          <div class="pricing-price"><span class="currency">¥</span><span class="amount">200,000</span><span class="period" data-i18n="pricing.t2period">起</span></div>
-          <ul class="pricing-features">
-            <li data-i18n="pricing.t2f1">全套施工图设计</li>
-            <li data-i18n="pricing.t2f2">设备选型与采购建议</li>
-            <li data-i18n="pricing.t2f3">施工招标技术支持</li>
-            <li data-i18n="pricing.t2f4">施工现场技术督导</li>
-            <li data-i18n="pricing.t2f5">竣工验收与测试</li>
+
+        <div class="pricing-block">
+          <h3 data-i18n="pricing.addonTitle">三、统一附加费用说明</h3>
+          <ul class="pricing-list">
+            <li data-i18n="pricing.addon1">加急服务：统一加收30%加急费</li>
+            <li data-i18n="pricing.addon2">
+              省外项目、异地专项勘测：差旅费据实结算
+            </li>
+            <li data-i18n="pricing.addon3">
+              所有收费均为纯技术设计费用，不含第三方费用
+            </li>
+            <li data-i18n="pricing.addon4">
+              常规小范围文字微调免费，大范围改版按单项标准计费
+            </li>
           </ul>
-          <a href="#contact" class="btn btn-primary" data-i18n="pricing.cta2">立即咨询</a>
-        </div>
-        <div class="pricing-card">
-          <h3 data-i18n="pricing.t3name">全程管理</h3>
-          <div class="pricing-price"><span class="currency">¥</span><span class="amount">500,000</span><span class="period" data-i18n="pricing.t3period">起</span></div>
-          <ul class="pricing-features">
-            <li data-i18n="pricing.t3f1">全流程设计服务</li>
-            <li data-i18n="pricing.t3f2">EPC总承包管理</li>
-            <li data-i18n="pricing.t3f3">多专业协同管控</li>
-            <li data-i18n="pricing.t3f4">质量与安全管理体系</li>
-            <li data-i18n="pricing.t3f5">3年运维托管</li>
-          </ul>
-          <a href="#contact" class="btn btn-outline" data-i18n="pricing.cta">了解更多</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- WeChat & Video Channel Section -->
-  <section class="section" id="channel">
-    <div class="container">
-      <div class="section-label" data-i18n="channel.label">微信与视频号</div>
-      <h2 class="section-title center" data-i18n="channel.title">互动交流，了解更多</h2>
-      <p class="section-subheading" data-i18n="channel.desc">添加微信咨询项目，关注视频号获取行业洞察</p>
-      <div class="channel-grid-dual">
-        <div class="channel-card">
-          <div class="qr-image-wrapper">
-            <img src="assets/images/wechat-qr.png" alt="微信二维码" class="qr-image" onerror="this.style.display='none';this.parentElement.querySelector('.qr-fallback').style.display='flex';">
-            <div class="qr-fallback" style="display:none;">
-              <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="12" r="5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 38c0-8 6.3-14 14-14s14 6 14 14" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="8" y="8" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.2" fill="none"/><rect x="26" y="8" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.2" fill="none"/><rect x="8" y="26" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.2" fill="none"/><rect x="26" y="26" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.2" fill="none"/><circle cx="36" cy="28" r="2" fill="currentColor" opacity="0.5"/></svg>
+    <!-- WeChat & Video Channel Section -->
+    <section class="section" id="channel">
+      <div class="container">
+        <div class="section-label" data-i18n="channel.label">微信与视频号</div>
+        <h2 class="section-title center" data-i18n="channel.title">
+          互动交流，了解更多
+        </h2>
+        <p class="section-subheading" data-i18n="channel.desc">
+          添加微信咨询项目，关注视频号获取行业洞察
+        </p>
+        <div class="channel-grid-dual">
+          <div class="channel-card">
+            <div class="qr-image-wrapper">
+              <img
+                src="assets/images/wechat-qr.png"
+                alt="微信二维码"
+                class="qr-image"
+                onerror="
+                  this.style.display = 'none';
+                  this.parentElement.querySelector(
+                    '.qr-fallback',
+                  ).style.display = 'flex';
+                "
+              />
+              <div class="qr-fallback" style="display: none">
+                <svg width="48" height="48" viewBox="0 0 48 48">
+                  <circle
+                    cx="24"
+                    cy="12"
+                    r="5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    fill="none"
+                  />
+                  <path
+                    d="M10 38c0-8 6.3-14 14-14s14 6 14 14"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    fill="none"
+                  />
+                  <rect
+                    x="8"
+                    y="8"
+                    width="14"
+                    height="14"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    fill="none"
+                  />
+                  <rect
+                    x="26"
+                    y="8"
+                    width="14"
+                    height="14"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    fill="none"
+                  />
+                  <rect
+                    x="8"
+                    y="26"
+                    width="14"
+                    height="14"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    fill="none"
+                  />
+                  <rect
+                    x="26"
+                    y="26"
+                    width="14"
+                    height="14"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    fill="none"
+                  />
+                  <circle
+                    cx="36"
+                    cy="28"
+                    r="2"
+                    fill="currentColor"
+                    opacity="0.5"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div class="channel-card-info">
+              <div class="channel-icon wechat-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24">
+                  <path
+                    d="M8.5 11a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM12 2C6.48 2 2 6.06 2 11c0 2.8 1.6 5.3 4 6.8L5 21l3.8-2.2c1 .3 2.1.5 3.2.5 5.52 0 10-4.06 10-9S17.52 2 12 2z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </div>
+              <h3 data-i18n="channel.wechat">微信咨询</h3>
+              <p class="channel-id" data-i18n="channel.wechatId">
+                微信号：W-iYiJing88888888
+              </p>
+              <p class="channel-hint" data-i18n="channel.wechatHint">
+                扫码添加温先生微信
+              </p>
             </div>
           </div>
-          <div class="channel-card-info">
-            <div class="channel-icon wechat-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24"><path d="M8.5 11a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM12 2C6.48 2 2 6.06 2 11c0 2.8 1.6 5.3 4 6.8L5 21l3.8-2.2c1 .3 2.1.5 3.2.5 5.52 0 10-4.06 10-9S17.52 2 12 2z" fill="currentColor"/></svg>
+          <div class="channel-card">
+            <div class="qr-image-wrapper">
+              <img
+                src="assets/images/channel-qr.png"
+                alt="视频号二维码"
+                class="qr-image"
+                onerror="
+                  this.style.display = 'none';
+                  this.parentElement.querySelector(
+                    '.qr-fallback',
+                  ).style.display = 'flex';
+                "
+              />
+              <div class="qr-fallback" style="display: none">
+                <svg width="48" height="48" viewBox="0 0 48 48">
+                  <circle
+                    cx="24"
+                    cy="24"
+                    r="18"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    fill="none"
+                  />
+                  <polygon
+                    points="18,14 34,22 18,30"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    fill="none"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
             </div>
-            <h3 data-i18n="channel.wechat">微信咨询</h3>
-            <p class="channel-id" data-i18n="channel.wechatId">微信号：W-iYiJing88888888</p>
-            <p class="channel-hint" data-i18n="channel.wechatHint">扫码添加温先生微信</p>
-          </div>
-        </div>
-        <div class="channel-card">
-          <div class="qr-image-wrapper">
-            <img src="assets/images/channel-qr.png" alt="视频号二维码" class="qr-image" onerror="this.style.display='none';this.parentElement.querySelector('.qr-fallback').style.display='flex';">
-            <div class="qr-fallback" style="display:none;">
-              <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="1.5" fill="none"/><polygon points="18,14 34,22 18,30" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+            <div class="channel-card-info">
+              <div class="channel-icon channel-icon-accent">
+                <svg width="22" height="22" viewBox="0 0 24 24">
+                  <polygon points="8,4 20,12 8,20" fill="currentColor" />
+                </svg>
+              </div>
+              <h3 data-i18n="channel.videochannel">视频号</h3>
+              <p class="channel-id">ID：sphomYshnD2w2BA</p>
+              <p class="channel-hint" data-i18n="channel.videoHint">
+                扫码关注视频号
+              </p>
             </div>
-          </div>
-          <div class="channel-card-info">
-            <div class="channel-icon channel-icon-accent">
-              <svg width="22" height="22" viewBox="0 0 24 24"><polygon points="8,4 20,12 8,20" fill="currentColor"/></svg>
-            </div>
-            <h3 data-i18n="channel.videochannel">视频号</h3>
-            <p class="channel-id">ID：sphomYshnD2w2BA</p>
-            <p class="channel-hint" data-i18n="channel.videoHint">扫码关注视频号</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact Section -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="section-label" data-i18n="contact.label">联系我们</div>
-      <div class="contact-grid">
-        <div class="contact-form-col">
-          <h2 class="section-title" data-i18n="contact.title">开始您的项目</h2>
-          <form class="contact-form" id="contact-form">
-            <div class="form-group">
-              <label for="name" data-i18n="contact.name">姓名</label>
-              <input type="text" id="name" name="name" required>
-            </div>
-            <div class="form-group">
-              <label for="email" data-i18n="contact.email">邮箱</label>
-              <input type="email" id="email" name="email" required>
-            </div>
-            <div class="form-group">
-              <label for="company" data-i18n="contact.company">公司</label>
-              <input type="text" id="company" name="company">
-            </div>
-            <div class="form-group">
-              <label for="message" data-i18n="contact.message">需求描述</label>
-              <textarea id="message" name="message" rows="4" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" data-i18n="contact.submit">发送消息</button>
-          </form>
-        </div>
-        <div class="contact-info-col">
-          <div class="contact-info-card">
-            <div class="contact-info-item">
-              <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="7" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M3 18c0-4 3.1-7 7-7s7 3 7 7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-              <div>
-                <span class="info-label" data-i18n="contact.person">联系人</span>
-                <span class="info-value">温先生</span>
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-label" data-i18n="contact.label">联系我们</div>
+        <div class="contact-grid">
+          <div class="contact-form-col">
+            <h2 class="section-title" data-i18n="contact.title">
+              开始您的项目
+            </h2>
+            <form class="contact-form" id="contact-form">
+              <div class="form-group">
+                <label for="name" data-i18n="contact.name">姓名</label>
+                <input type="text" id="name" name="name" required />
               </div>
-            </div>
-            <div class="contact-info-item">
-              <svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2a6 6 0 0 0-6 6c0 5 6 10 6 10s6-5 6-10a6 6 0 0 0-6-6zm0 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-              <div>
-                <span class="info-label" data-i18n="contact.address">地址</span>
-                <span class="info-value">成都市锦江区创意山商业中心2幢1206</span>
+              <div class="form-group">
+                <label for="email" data-i18n="contact.email">邮箱</label>
+                <input type="email" id="email" name="email" required />
               </div>
-            </div>
-            <div class="contact-info-item">
-              <svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm0 2l7 4.5L17 7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-              <div>
-                <span class="info-label" data-i18n="contact.emailaddr">邮箱</span>
-                <span class="info-value">1164416485@qq.com</span>
+              <div class="form-group">
+                <label for="company" data-i18n="contact.company">公司</label>
+                <input type="text" id="company" name="company" />
               </div>
-            </div>
-            <div class="contact-info-item">
-              <svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 3h8l4 4v10H2V3h4zm0 0V1h2v2h4V1h2v2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-              <div>
-                <span class="info-label" data-i18n="contact.phone">电话</span>
-                <span class="info-value">15928118086</span>
+              <div class="form-group">
+                <label for="message" data-i18n="contact.message"
+                  >需求描述</label
+                >
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary"
+                data-i18n="contact.submit"
+              >
+                发送消息
+              </button>
+            </form>
+          </div>
+          <div class="contact-info-col">
+            <div class="contact-info-card">
+              <div class="contact-info-item">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle
+                    cx="10"
+                    cy="7"
+                    r="4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    fill="none"
+                  />
+                  <path
+                    d="M3 18c0-4 3.1-7 7-7s7 3 7 7"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    fill="none"
+                  />
+                </svg>
+                <div>
+                  <span class="info-label" data-i18n="contact.person"
+                    >联系人</span
+                  >
+                  <span class="info-value">温先生</span>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <path
+                    d="M10 2a6 6 0 0 0-6 6c0 5 6 10 6 10s6-5 6-10a6 6 0 0 0-6-6zm0 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    fill="none"
+                  />
+                </svg>
+                <div>
+                  <span class="info-label" data-i18n="contact.address"
+                    >地址</span
+                  >
+                  <span class="info-value"
+                    >成都市锦江区创意山商业中心2幢1206</span
+                  >
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <path
+                    d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm0 2l7 4.5L17 7"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    fill="none"
+                  />
+                </svg>
+                <div>
+                  <span class="info-label" data-i18n="contact.emailaddr"
+                    >邮箱</span
+                  >
+                  <span class="info-value">1164416485@qq.com</span>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <path
+                    d="M6 3h8l4 4v10H2V3h4zm0 0V1h2v2h4V1h2v2"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    fill="none"
+                  />
+                </svg>
+                <div>
+                  <span class="info-label" data-i18n="contact.phone">电话</span>
+                  <span class="info-value">15928118086</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="#hero" class="nav-logo">
-            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
-              <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="1.5"/>
-              <rect x="8" y="8" width="5" height="5" rx="1.5" fill="currentColor" opacity="0.8"/>
-              <rect x="15" y="8" width="5" height="5" rx="1.5" fill="currentColor" opacity="0.6"/>
-              <rect x="8" y="15" width="5" height="5" rx="1.5" fill="currentColor" opacity="0.4"/>
-              <rect x="15" y="15" width="5" height="5" rx="1.5" fill="currentColor" opacity="0.9"/>
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#hero" class="nav-logo">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <rect
+                  x="2"
+                  y="2"
+                  width="24"
+                  height="24"
+                  rx="6"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="8"
+                  y="8"
+                  width="5"
+                  height="5"
+                  rx="1.5"
+                  fill="currentColor"
+                  opacity="0.8"
+                />
+                <rect
+                  x="15"
+                  y="8"
+                  width="5"
+                  height="5"
+                  rx="1.5"
+                  fill="currentColor"
+                  opacity="0.6"
+                />
+                <rect
+                  x="8"
+                  y="15"
+                  width="5"
+                  height="5"
+                  rx="1.5"
+                  fill="currentColor"
+                  opacity="0.4"
+                />
+                <rect
+                  x="15"
+                  y="15"
+                  width="5"
+                  height="5"
+                  rx="1.5"
+                  fill="currentColor"
+                  opacity="0.9"
+                />
+              </svg>
+              <span>信力成</span>
+            </a>
+            <p data-i18n="footer.tagline">构建未来的数字基石</p>
+          </div>
+          <div class="footer-links">
+            <a href="#about" data-i18n="nav.about">关于我们</a>
+            <a href="#services" data-i18n="nav.services">服务</a>
+            <a href="#cases" data-i18n="nav.cases">案例</a>
+            <a href="#process" data-i18n="nav.process">流程</a>
+            <a href="#pricing" data-i18n="nav.pricing">收费</a>
+            <a href="#contact" data-i18n="nav.contact">联系</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span
+            >&copy; 2026 四川信力成信息技术有限责任公司. All rights
+            reserved.</span
+          >
+          <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+            <svg width="16" height="16" viewBox="0 0 16 16">
+              <path
+                d="M8 12V4m0 0L4 8m4-4l4 4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
             </svg>
-            <span>信力成</span>
-          </a>
-          <p data-i18n="footer.tagline">构建未来的数字基石</p>
-        </div>
-        <div class="footer-links">
-          <a href="#about" data-i18n="nav.about">关于我们</a>
-          <a href="#services" data-i18n="nav.services">服务</a>
-          <a href="#cases" data-i18n="nav.cases">案例</a>
-          <a href="#process" data-i18n="nav.process">流程</a>
-          <a href="#pricing" data-i18n="nav.pricing">收费</a>
-          <a href="#contact" data-i18n="nav.contact">联系</a>
+          </button>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 四川信力成信息技术有限责任公司. All rights reserved.</span>
-        <button class="back-to-top" id="back-to-top" aria-label="Back to top">
-          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 12V4m0 0L4 8m4-4l4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-    </div>
-  </footer>
+    </footer>
 
-  <!-- Toast -->
-  <div class="toast" id="toast"></div>
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
 
-  <!-- Scripts -->
-  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/particles.js"></script>
-  <script src="js/main.js"></script>
-</body>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 </html>
