@@ -1,0 +1,14 @@
+{
+  "name": "xinlicheng-website",
+  "version": "1.0.0",
+  "description": "信力成 — 数据中心设计与施工管理 公司官网",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "fmt": "prettier --write .",
+    "check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0"
+  }
+}

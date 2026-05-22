@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(npx serve:*)",
+      "Bash(npx prettier:*)"
+    ]
+  },
+  "env": {
+    "NODE_ENV": "development"
+  }
+}
